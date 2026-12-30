@@ -116,7 +116,7 @@ function forms_register_prepare_action_values() {
 
 	if (elgg_get_plugin_setting('first_last_name', 'forms_register') && !$name) {
 		if (!$first_name || !$last_name) {
-			elgg_register_error_message(elgg_echo('actions:register:error:first_last_name'));
+			register_error(elgg_echo('actions:register:error:first_last_name'));
 			forward(REFERRER);
 		}
 		set_input('name', "$first_name $last_name");
@@ -156,7 +156,7 @@ function forms_register_prepare_action_values() {
 			$zxcvbn = new \ZxcvbnPhp\Zxcvbn();
 			$strength = $zxcvbn->passwordStrength($password);
 			if ($strength < $min_strength) {
-				elgg_register_error_message(elgg_echo('actions:register:error:password_strength'));
+				register_error(elgg_echo('actions:register:error:password_strength'));
 				forward(REFERER);
 			}
 		}
